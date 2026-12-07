@@ -63,26 +63,27 @@
         </div>
     </section>
 
-    <section class="section paper" data-header-theme="light" aria-labelledby="experiences-heading">
+    <section class="section paper experiences" data-header-theme="light" aria-labelledby="experiences-heading">
         <div class="shell">
             <x-public.heading id="experiences-heading" title="Stay, dine and gather" />
-            @foreach (config('resort.experiences') as $experience)
-                <article @class(['split', 'experience', 'split--reverse' => $loop->even])>
-                    <figure class="figure-caption">
-                        <x-public.photo :path="$experience['photo']" :alt="$experience['alt']"
-                            :preview="$experience['preview'] ?? null" preview-sizes="(min-width: 737px) 45vw, 100vw" />
-                        @isset($experience['photo_caption'])
-                            <figcaption>{{ $experience['photo_caption'] }}</figcaption>
-                        @endisset
-                    </figure>
-                    <div class="section-copy">
-                        <p class="eyebrow">{{ $experience['label'] ?? config('resort.pages.'.$experience['route'].'.nav') }}</p>
+            <div class="experience-grid">
+                @foreach (config('resort.experiences') as $experience)
+                    <article class="experience experience--{{ $experience['route'] }}">
+                        <figure class="experience-photo">
+                            <x-public.photo :path="$experience['photo']" :alt="$experience['alt']"
+                                :preview="$experience['preview'] ?? null"
+                                preview-sizes="(max-width: 736px) 107vw, (max-width: 120rem) 67vw, 1200px" />
+                            @isset($experience['photo_caption'])
+                                <figcaption>{{ $experience['photo_caption'] }}</figcaption>
+                            @endisset
+                        </figure>
+                        <p class="experience-label">{{ $experience['label'] ?? config('resort.pages.'.$experience['route'].'.nav') }}</p>
                         <h3>{{ $experience['title'] }}</h3>
-                        <p>{{ $experience['description'] }}</p>
-                        <x-public.button variant="text" :href="route($experience['route']).($experience['anchor'] ?? '')">{{ ucfirst(strtolower($experience['link'])) }}</x-public.button>
-                    </div>
-                </article>
-            @endforeach
+                        <p class="experience-description">{{ $experience['description'] }}</p>
+                        <x-public.button class="experience-link" variant="text" :href="route($experience['route']).($experience['anchor'] ?? '')">{{ ucfirst(strtolower($experience['link'])) }}</x-public.button>
+                    </article>
+                @endforeach
+            </div>
         </div>
     </section>
 
