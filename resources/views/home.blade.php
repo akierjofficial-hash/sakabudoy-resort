@@ -1,6 +1,6 @@
 @extends('layouts.resort')
 
-@section('description', 'Visit SakaBudoy Mountain Resort in Guihulngan City and swim overlooking Tañon Strait.')
+@section('description', 'Swim overlooking Tañon Strait, stay overnight, or dine at SakaBudoy Mountain Resort in Guihulngan City. Book via Messenger.')
 
 @push('preloads')
     <link rel="preload" as="image" href="{{ asset('images/pool-tanon-strait.jpg') }}" fetchpriority="high">

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <link rel="icon" href="{{ asset('favicon.ico') }}?v=1" type="image/x-icon">
+    <link rel="icon" href="{{ url('/resort-icon.png') }}" type="image/png" sizes="96x96">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', config('resort.name'))</title>
     <meta name="description" content="@yield('description', 'Visit SakaBudoy Mountain Resort in Guihulngan City, Negros Oriental.')">
