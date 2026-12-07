@@ -9,6 +9,7 @@ return [
     'messenger_url' => env('RESORT_MESSENGER_URL'),
     'name' => 'SakaBudoy Mountain Resort',
     'tagline' => 'Relax. Refresh. Reconnect with Nature.',
+    'hero_location' => 'Overlooking Tañon Strait',
     'address' => 'Sitio Bato, Barangay Malusay, Guihulngan City, Negros Oriental 6214, Philippines',
     'contact' => [
         'phone' => '0955 229 5741',

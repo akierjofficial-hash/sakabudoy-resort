@@ -9,7 +9,7 @@
     @stack('preloads')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body @class(['inner-page' => !request()->routeIs('home')])>
+<body id="top" @class(['inner-page' => !request()->routeIs('home')])>
     <a class="skip-link" href="#main">Skip to content</a>
     <x-resort-header :over-hero="request()->routeIs('home')" />
     <main id="main" tabindex="-1">

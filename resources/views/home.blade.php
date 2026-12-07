@@ -12,7 +12,7 @@
              alt="" fetchpriority="high" decoding="async">
         <div class="shell hero-inner">
             <div class="hero-copy">
-                <p class="hero-location">Overlooking Tañon Strait</p>
+                <p class="hero-location">{{ config('resort.hero_location') }}</p>
                 <h1 id="resort-heading">SakaBudoy <em>Mountain Resort</em></h1>
                 <p class="tagline">Relax. Refresh. Reconnect with nature.</p>
                 <address class="hero-address"><x-public.icon name="pin" /> {{ config('resort.address') }}</address>
