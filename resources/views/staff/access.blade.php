@@ -2,11 +2,12 @@
 
 @section('heading', 'Staff access')
 
-@section('subtitle', 'Manage Manager access and local staff accounts.')
+@section('subtitle', 'Create and manage Manager accounts.')
 
 @section('booking-content')
 
     <div class="staff-overview">
+        @if ($googleReady || !$canCreatePasswordManager)
         <x-staff.card>
             <h2>Grant Manager access</h2>
             <p>The staff member must first sign in with their own Google account.</p>
@@ -18,10 +19,12 @@
                 <x-staff.button type="submit">Grant Manager access</x-staff.button>
             </form>
         </x-staff.card>
-        @if (config('app.env') === 'local')
+        @endif
+        @if ($canCreatePasswordManager)
             <x-staff.card>
-                <h2>Create a local Manager</h2>
-                <form class="booking-form" method="post" action="{{ route('staff.managers.local.store') }}" data-staff-action>
+                <h2>Add Manager account</h2>
+                <p>The Manager signs in with the email and password you set here.</p>
+                <form class="booking-form" method="post" action="{{ route('staff.managers.local.store') }}">
                     @csrf
                     <x-staff.field for-id="local-manager-name" label="Name">
                         <input id="local-manager-name" name="name" value="{{ is_string(old('name')) ? old('name') : '' }}" required>

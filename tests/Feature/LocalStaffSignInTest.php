@@ -27,7 +27,7 @@ class LocalStaffSignInTest extends TestCase
         $this->post(route('login.staff'), ['email' => $email, 'password' => $password])
             ->assertRedirect(route('staff.bookings.index'));
         $this->assertAuthenticatedAs(User::where('role', User::OWNER)->sole());
-        $this->get(route('staff.access'))->assertOk()->assertSee('Create a local Manager');
+        $this->get(route('staff.access'))->assertOk()->assertSee('Add Manager account');
 
         $this->post(route('staff.managers.local.store'), [
             'name' => 'Local Manager', 'email' => 'manager@example.test',
@@ -37,7 +37,7 @@ class LocalStaffSignInTest extends TestCase
         $this->post(route('login.staff'), ['email' => 'manager@example.test', 'password' => $password])
             ->assertRedirect(route('staff.bookings.index'));
         $this->assertAuthenticatedAs(User::where('role', User::MANAGER)->sole());
-        $this->get(route('staff.bookings.index'))->assertOk()->assertDontSee('Create a local Manager');
+        $this->get(route('staff.bookings.index'))->assertOk()->assertDontSee('Add Manager account');
         $this->get(route('staff.access'))->assertForbidden();
         $this->post(route('staff.managers.local.store'))->assertForbidden();
     }
@@ -69,6 +69,18 @@ class LocalStaffSignInTest extends TestCase
         $this->get(route('login'))->assertOk()->assertSee('Staff sign in');
         $this->post(route('login.staff'), ['email' => $email, 'password' => $password])
             ->assertRedirect(route('staff.bookings.index'));
-        $this->get(route('staff.access'))->assertOk();
+        config(['services.google.client_id' => null]);
+        $this->get(route('staff.access'))->assertOk()->assertSee('Add Manager account')->assertDontSee('Grant Manager access');
+
+        $managerEmail = 'manager@example.test';
+        $this->post(route('staff.managers.local.store'), [
+            'name' => 'Resort Manager', 'email' => $managerEmail,
+            'password' => $password, 'password_confirmation' => $password,
+        ])->assertRedirect(route('staff.access'))->assertSessionHasNoErrors();
+        $this->post(route('logout'));
+        $this->post(route('login.staff'), ['email' => $managerEmail, 'password' => $password])
+            ->assertRedirect(route('staff.bookings.index'));
+        $this->assertAuthenticatedAs(User::where('role', User::MANAGER)->sole());
+        $this->post(route('staff.managers.local.store'))->assertForbidden();
     }
 }

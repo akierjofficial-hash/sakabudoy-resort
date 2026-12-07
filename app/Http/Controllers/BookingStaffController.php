@@ -142,7 +142,10 @@ class BookingStaffController extends Controller
     {
         $managers = User::where('role', User::MANAGER)->orderBy('name')->orderBy('id')->get(['id', 'name', 'email']);
 
-        return view('staff.access', compact('managers'));
+        $canCreatePasswordManager = config('app.env') === 'local' || config('resort.staff_password_login');
+        $googleReady = GoogleSignInController::googleConfigured();
+
+        return view('staff.access', compact('managers', 'canCreatePasswordManager', 'googleReady'));
     }
 
     public function grantManager(Request $request): RedirectResponse
@@ -171,7 +174,7 @@ class BookingStaffController extends Controller
 
     public function createLocalManager(Request $request): RedirectResponse
     {
-        abort_unless(config('app.env') === 'local', 404);
+        abort_unless(config('app.env') === 'local' || config('resort.staff_password_login'), 404);
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
@@ -189,6 +192,6 @@ class BookingStaffController extends Controller
             throw ValidationException::withMessages(['email' => 'An account already uses that email address.']);
         }
 
-        return to_route('staff.access')->with('status', 'Local Manager account created.');
+        return to_route('staff.access')->with('status', 'Manager account created.');
     }
 }

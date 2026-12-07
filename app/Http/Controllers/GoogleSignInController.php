@@ -19,7 +19,7 @@ class GoogleSignInController extends Controller
     public function show(): View
     {
         return view('bookings.sign-in', [
-            'googleReady' => $this->configured(),
+            'googleReady' => self::googleConfigured(),
             'staffSignIn' => config('app.env') === 'local' || config('resort.staff_password_login'),
         ]);
     }
@@ -48,14 +48,14 @@ class GoogleSignInController extends Controller
 
     public function redirect(): RedirectResponse
     {
-        abort_unless($this->configured(), 503, 'Google sign-in has not been configured.');
+        abort_unless(self::googleConfigured(), 503, 'Google sign-in has not been configured.');
 
         return Socialite::driver('google')->enablePKCE()->redirect();
     }
 
     public function callback(Request $request): RedirectResponse
     {
-        abort_unless($this->configured(), 503, 'Google sign-in has not been configured.');
+        abort_unless(self::googleConfigured(), 503, 'Google sign-in has not been configured.');
 
         try {
             $profile = Socialite::driver('google')->enablePKCE()->user();
@@ -102,7 +102,7 @@ class GoogleSignInController extends Controller
         return to_route('home');
     }
 
-    private function configured(): bool
+    public static function googleConfigured(): bool
     {
         return filled(config('services.google.client_id'))
             && filled(config('services.google.client_secret'))
