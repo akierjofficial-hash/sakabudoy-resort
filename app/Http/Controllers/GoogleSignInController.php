@@ -18,12 +18,15 @@ class GoogleSignInController extends Controller
 {
     public function show(): View
     {
-        return view('bookings.sign-in', ['googleReady' => $this->configured()]);
+        return view('bookings.sign-in', [
+            'googleReady' => $this->configured(),
+            'staffSignIn' => config('app.env') === 'local' || config('resort.staff_password_login'),
+        ]);
     }
 
     public function signInLocalStaff(Request $request): RedirectResponse
     {
-        abort_unless(config('app.env') === 'local', 404);
+        abort_unless(config('app.env') === 'local' || config('resort.staff_password_login'), 404);
         $data = $request->validate([
             'email' => ['required', 'email', 'max:255'],
             'password' => ['required', 'string', 'regex:/\A.{1,72}\z/s'],

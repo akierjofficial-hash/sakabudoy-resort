@@ -55,4 +55,20 @@ class LocalStaffSignInTest extends TestCase
         $this->get(route('login'))->assertOk()->assertDontSee('Staff sign in');
         $this->post(route('login.staff'), ['email' => $guest->email, 'password' => $password])->assertNotFound();
     }
+
+    public function test_production_owner_can_use_opt_in_password_login(): void
+    {
+        config(['app.env' => 'production', 'resort.staff_password_login' => true]);
+        $email = 'owner@example.test';
+        $password = 'test-owner-password';
+
+        $this->artisan('resort:bootstrap-owner', ['email' => $email, '--password' => true])
+            ->expectsQuestion('Choose a password (at least 12 characters, at most 72 bytes)', $password)
+            ->expectsQuestion('Confirm the password', $password)
+            ->assertSuccessful();
+        $this->get(route('login'))->assertOk()->assertSee('Staff sign in');
+        $this->post(route('login.staff'), ['email' => $email, 'password' => $password])
+            ->assertRedirect(route('staff.bookings.index'));
+        $this->get(route('staff.access'))->assertOk();
+    }
 }

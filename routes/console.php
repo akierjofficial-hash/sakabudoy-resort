@@ -14,12 +14,12 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Artisan::command('resort:bootstrap-owner {email} {--local : Create a password account for local development}', function (): int {
+Artisan::command('resort:bootstrap-owner {email} {--local : Create a password account for local development} {--password : Create a staff password account}', function (): int {
     $email = Str::lower(trim($this->argument('email')));
     $password = null;
-    if ($this->option('local')) {
-        if (config('app.env') !== 'local') {
-            $this->error('Local password accounts require APP_ENV=local.');
+    if ($this->option('local') || $this->option('password')) {
+        if (config('app.env') !== 'local' && ! ($this->option('password') && config('resort.staff_password_login'))) {
+            $this->error('Password accounts require local mode or --password with STAFF_PASSWORD_LOGIN enabled.');
 
             return 1;
         }

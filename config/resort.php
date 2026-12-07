@@ -4,6 +4,7 @@ $strait = 'Tañon Strait';
 $catering = 'Catering is available for groups of at least 50 people.';
 
 return [
+    'staff_password_login' => (bool) env('STAFF_PASSWORD_LOGIN', false),
     'public_booking_mode' => env('PUBLIC_BOOKING_MODE', 'website'),
     'messenger_url' => env('RESORT_MESSENGER_URL'),
     'name' => 'SakaBudoy Mountain Resort',

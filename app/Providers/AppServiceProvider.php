@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Support\PublicBooking;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -23,6 +24,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if (config('app.env') === 'production' && str_starts_with(config('app.url'), 'https://')) {
+            URL::forceScheme('https');
+        }
+
         Blade::if('messengerBooking', [PublicBooking::class, 'usesMessenger']);
         Gate::define('request-booking', fn (User $user) => $user->role === User::GUEST);
         $isStaff = fn (User $user) => in_array($user->role, [User::OWNER, User::MANAGER], true);

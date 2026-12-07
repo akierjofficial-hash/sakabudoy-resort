@@ -3,7 +3,6 @@
 @section('title', 'Sign in | '.config('resort.name'))
 
 @section('content')
-    @php($staffSignIn = config('app.env') === 'local')
     <x-public.page-banner heading-id="sign-in-heading" title="Sign in" :intro="\App\Support\PublicBooking::usesMessenger() ? 'Guests can sign in to check existing requests. Resort staff sign in here to manage bookings.' : 'Guests can sign in to request a reservation or check its status. Resort staff sign in here to manage bookings.'" />
     <section class="section sign-in-page light" data-header-theme="light" aria-labelledby="sign-in-heading">
         <div class="shell sign-in-layout">
@@ -47,14 +46,14 @@
                             </x-public.field>
                             <x-public.button type="submit" class="staff-submit">Sign in</x-public.button>
                         </form>
-                        <p class="sign-in-divider">or</p>
+                        @if ($googleReady)<p class="sign-in-divider">or</p>@endif
                     @endif
 
                     @if ($googleReady)
                         <x-public.button variant="secondary" class="google-sign-in" :href="route('google.redirect')">
                             <x-public.google-logo /> Continue with Google
                         </x-public.button>
-                    @else
+                    @elseif (!$staffSignIn)
                         <x-public.button variant="secondary" class="google-sign-in" disabled aria-describedby="google-unavailable">
                             <x-public.google-logo /> Continue with Google
                         </x-public.button>
