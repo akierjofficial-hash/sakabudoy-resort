@@ -54,6 +54,55 @@ svg { width: 1.25rem; height: 1.25rem; flex: none; }
 [tabindex="-1"]:not(:focus-visible) { outline: none; }
 .skip-link { position: fixed; z-index: 10; top: 1rem; left: 1rem; transform: translateY(-200%); background: var(--paper); color: var(--ink); padding: .65rem 1rem; }
 .skip-link:focus { transform: none; }
+.page-loader {
+    position: fixed;
+    inset: 0;
+    width: 104px;
+    height: 55px;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-bottom: 1px solid #c5b382;
+    background: transparent;
+}
+.page-loader:focus-visible { outline: none; }
+.page-loader::backdrop { background: rgb(11 35 31 / .48); }
+body:has(> .page-loader[open]) { overflow: hidden; }
+body:has(> .page-loader[open]) > :is(.skip-link, header, main, footer) { filter: blur(12px); }
+.page-loader::before, .page-loader::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+.page-loader::before {
+    background: #75968a;
+    clip-path: polygon(0 88%, 27% 53%, 38% 66%, 60% 25%, 100% 88%, 100% 100%, 0 100%);
+}
+.page-loader::after {
+    background: #41685c;
+    clip-path: polygon(0 65%, 16% 78%, 36% 43%, 60% 83%, 78% 57%, 100% 78%, 100% 100%, 0 100%);
+}
+.page-loader-sun {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #efc778;
+    box-shadow: 0 0 9px rgb(239 199 120 / .19);
+    offset-path: path('M 20 56 Q 52 -30 92 56');
+    animation: resort-sunrise 2.2s linear infinite;
+}
+@keyframes resort-sunrise {
+    from { offset-distance: 0%; }
+    to { offset-distance: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .page-loader-sun { animation: none; offset-distance: 50%; }
+}
 .shell { width: min(100%, 120rem); padding-inline: var(--gutter); margin-inline: auto; }
 .dark, .light, .paper { --surface: var(--mist); --muted: var(--light-muted); --border: var(--line); --link: #725326; color: var(--ink); background: var(--surface); }
 .paper { --surface: var(--paper); }

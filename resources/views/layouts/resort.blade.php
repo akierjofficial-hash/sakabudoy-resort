@@ -16,5 +16,9 @@
         @yield('content')
     </main>
     <x-resort-footer />
+    <dialog class="page-loader" aria-labelledby="page-loader-label">
+        <span id="page-loader-label" class="visually-hidden" role="status">Loading</span>
+        <span class="page-loader-sun" aria-hidden="true"></span>
+    </dialog>
 </body>
 </html>

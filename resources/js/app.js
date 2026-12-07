@@ -1,5 +1,73 @@
 import Alpine from 'alpinejs';
 
+function initPageLoader() {
+    const loader = document.querySelector('.page-loader');
+    if (!loader?.showModal) return;
+
+    let showTimer;
+    function schedule(event) {
+        clearTimeout(showTimer);
+        showTimer = setTimeout(() => {
+            if (!event.defaultPrevented && !loader.open) loader.showModal();
+        }, 150);
+    }
+
+    function dismiss() {
+        clearTimeout(showTimer);
+        if (loader.open) loader.close();
+    }
+
+    function isInternalPage(url) {
+        return url.origin === location.origin && url.protocol === location.protocol;
+    }
+
+    // A download or no-content response can leave the old document active without
+    // a completion event. The backdrop can be dismissed without retrying a request.
+    loader.addEventListener('click', dismiss);
+    window.addEventListener('pagehide', dismiss);
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) dismiss();
+    });
+
+    if (window.navigation) {
+        // A real navigation has already passed the link handlers and form validation.
+        window.navigation.addEventListener('navigate', event => {
+            if (event.destination.sameDocument || event.downloadRequest != null ||
+                !isInternalPage(new URL(event.destination.url))) return;
+
+            schedule(event);
+            event.signal.addEventListener('abort', dismiss, { once: true });
+        });
+        window.navigation.addEventListener('navigatesuccess', dismiss);
+        window.navigation.addEventListener('navigateerror', dismiss);
+        return;
+    }
+
+    // Browsers without navigation events still expose validated submits and link clicks.
+    window.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link = event.target.closest?.('a[href]');
+        if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+
+        const url = new URL(link.href);
+        const samePageAnchor = url.href.includes('#') && url.pathname === location.pathname && url.search === location.search;
+        if (!isInternalPage(url) || samePageAnchor) return;
+        schedule(event);
+    });
+    window.addEventListener('submit', event => {
+        const form = event.target;
+        const button = event.submitter;
+        const target = button?.getAttribute('formtarget') ?? form.target;
+        const method = button?.getAttribute('formmethod') ?? form.method;
+        const action = button?.getAttribute('formaction') ?? form.action;
+        if (event.defaultPrevented || (target && target !== '_self') || method.toLowerCase() === 'dialog') return;
+        if (isInternalPage(new URL(action, document.baseURI))) schedule(event);
+    });
+    window.addEventListener('keydown', event => {
+        if (event.key === 'Escape') dismiss();
+    });
+}
+
 Alpine.data('publicNavigation', () => ({
     open: false,
     scrolled: window.scrollY > 24,
@@ -119,4 +187,5 @@ Alpine.data('bookingPreview', () => ({
         }).format(new Date(value + 'Z'));
     },
 }));
+initPageLoader();
 Alpine.start();
