@@ -7,6 +7,7 @@
         @case('arrow') <path d="M4 12h15m-6-6 6 6-6 6"/> @break
         @case('pin') <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/> @break
         @case('user') <circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/> @break
+        @case('people') <circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-16a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/> @break
         @case('calendar') <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/> @break
         @case('pool') <path d="M7 14V6a2 2 0 0 1 4 0m3 8V6a2 2 0 0 1 4 0M7 9h7M7 12h7M3 17c1.5 0 1.5 1 3 1s1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1m0 4c-1.5 0-1.5 1-3 1s-1.5-1-3-1-1.5 1-3 1-1.5-1-3-1-1.5 1-3 1-1.5-1-3-1"/> @break
         @case('menu') <path d="M4 7h16M4 12h16M4 17h16"/> @break

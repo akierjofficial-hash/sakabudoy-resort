@@ -14,7 +14,11 @@
 @section('description', $page['intro'])
 
 @section('content')
-    <x-public.page-banner :title="$title" :intro="$slug === 'contact' && \App\Support\PublicBooking::usesMessenger() ? null : $page['intro']" />
+    @if ($slug === 'facilities')
+        @include('public.cottage-rates')
+    @else
+        <x-public.page-banner :title="$title" :intro="$slug === 'contact' && \App\Support\PublicBooking::usesMessenger() ? null : $page['intro']" />
+    @endif
 
     <section class="section light" data-header-theme="light" @if ($slug === 'contact') id="contact-reservations" @endif aria-label="{{ $title }} information">
         <div class="shell">
@@ -91,10 +95,7 @@
 
     @if ($slug === 'facilities')
         <section class="section light" data-header-theme="light" aria-label="Cottages and admission">
-            <div class="shell day-visit">
-                @if ($rates->isNotEmpty())
-                    @include('public.cottage-rates')
-                @endif
+            <div class="shell">
                 <section class="admission-panel" aria-labelledby="admission-heading">
                     <header class="admission-header">
                         <div>
@@ -141,14 +142,9 @@
                     </div>
                 </div>
                 @php($venueCards = $eventRates->filter(fn ($listing) => !empty($listing->photos) || filled($listing->description)))
-                @if ($venueCards->isNotEmpty())
-                    <div class="cards room-cards">
-                        @foreach ($venueCards as $listing)
-                            <x-public.catalog-card :$listing :$today />
-                        @endforeach
-                    </div>
+                @if ($eventRates->isNotEmpty())
+                    <x-public.facility-listings :listings="$venueCards->concat($eventRates->diff($venueCards))" :$today label="Event rates" />
                 @endif
-                <x-public.catalog-rate-list :listings="$eventRates->diff($venueCards)" :$today label="Event rates" />
             </div>
         </section>
     @endif

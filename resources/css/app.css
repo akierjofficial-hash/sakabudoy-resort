@@ -596,13 +596,8 @@ figcaption, .photo-caption { color: var(--muted); font-size: .875rem; }
 .inner-page .accommodation-list .card-copy .text-link { align-self: start; text-decoration: none; }
 .room-card .gallery-dialog img { width: auto; aspect-ratio: auto; object-fit: contain; }
 .inner-page .listing-rate { color: var(--ink); }
-.listing-rates { max-width: 32rem; margin-top: 24px; }
-.listing-rates > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .7rem; border-bottom: 1px solid var(--card-line); }
-.listing-rates dd { font-weight: 700; text-align: end; }
 .mosaic-rate { display: block; }
 .mosaic-rate a:focus-visible { outline-offset: 2px; }
-.day-visit { display: grid; align-items: start; gap: clamp(1.75rem, 4vw, 3.5rem); }
-.day-visit > section { min-width: 0; }
 .admission-panel {
     --inset: clamp(16px, 2.5vw, 36px);
     overflow: hidden;
@@ -860,7 +855,7 @@ ul.booking-feedback { padding-left: 2rem; color: #873e42; }
 .facility-highlight h3 a:focus-visible::after { outline: 2px solid var(--brass); outline-offset: -3px; }
 .about-blocks { display: grid; gap: 56px; }
 .about-story { display: grid; align-items: center; gap: 32px; }
-.photo-arch, .cottage-cover { border: 1px solid var(--card-line); box-shadow: 0 40px 70px -40px rgb(19 32 27 / .5); aspect-ratio: auto; }
+.photo-arch { border: 1px solid var(--card-line); box-shadow: 0 40px 70px -40px rgb(19 32 27 / .5); aspect-ratio: auto; }
 .photo-arch { height: clamp(320px,65vw,560px); border-radius: clamp(120px,14vw,200px) clamp(120px,14vw,200px) 24px 24px; }
 .about-story-copy > p { margin-top: 1rem; color: #59665f; max-width: 520px; }
 .about-story-copy .story-lead { color: var(--ink); font-size: 19px; }
@@ -882,44 +877,66 @@ ul.booking-feedback { padding-left: 2rem; color: #873e42; }
 .about-strip .frame { height: 300px; aspect-ratio: auto; border-radius: 20px; }
 .about-strip figcaption { position: absolute; bottom: 14px; left: 14px; padding: 4px 12px; color: white; border-radius: 20px; background: rgb(16 27 23 / .82); }
 .visit-band--inset { padding-inline: clamp(22px,4vw,52px); border-radius: 26px; background: radial-gradient(ellipse at top right,var(--glow),transparent 65%),var(--pine); }
-.cottage-layout { display: grid; gap: 32px; align-items: start; }
-.cottage-cover { height: 440px; border-radius: 24px; }
-.rate-list { padding: 0; margin-top: 24px; list-style: none; }
-.rate-list li { display: flex; align-items: baseline; gap: 14px; padding-block: 20px; border-bottom: 1px solid var(--card-line); }
-.rate-list li:first-child { border-top: 1px solid var(--card-line); }
-.rate-details h3,.cottage-price,.cottage-price strong { font: 600 26px/1.15 var(--display); }
-.rate-details p { color: var(--light-muted); font-size: 14px; }
-.rate-details { min-width: 0; overflow-wrap: anywhere; }
-.rate-leader { flex: 1; border-bottom: 1px solid #c7cec3; transform: translateY(-4px); }
-.cottage-price { color: var(--brass-ink); white-space: nowrap; }
-.cottage-inquiry { margin-top: .25rem; text-align: start; }
-.rate-thumb { flex: 0 0 56px; align-self: center; }
-.rate-thumb .gallery-grid { display: block; margin: 0; }
-.rate-thumb .frame { width: 56px; height: 56px; border-radius: 12px; }
-.rate-thumb .room-photo-count { display: none; }
+.facilities-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-block: 64px 48px; }
+.facilities-eyebrow { display: flex; align-items: center; gap: 12px; color: #7e6335; font-size: 13.5px; font-weight: 700; }
+.facilities-eyebrow::before { content: ''; width: 24px; height: 1px; background: rgb(184 147 90 / .8); }
+.facilities-heading h1 { margin-top: 8px; color: #18221d; font: 600 clamp(40px, 5vw, 58px)/1.02 var(--display); }
+.facilities-intro { margin-top: 14px; color: #5c675f; font-size: 17px; line-height: 1.6; }
+.facilities-limit {
+    display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px;
+    border: 1px solid rgb(184 147 90 / .6); border-radius: 999px; color: #7e6335; font-size: 13.5px; font-weight: 600;
+}
+.facilities-limit svg { width: 16px; height: 16px; }
+.facility-listings {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px;
+    padding: 0 0 clamp(56px, 7vw, 88px); list-style: none;
+}
+#host-an-event .facility-listings { margin-top: clamp(32px, 5vw, 64px); }
+.facility-listing { position: relative; min-width: 0; }
+.facility-gallery .gallery-grid, .facility-gallery .gallery-link { display: block; }
+.facility-photo {
+    aspect-ratio: 5 / 6; overflow: hidden; border-radius: 50% 50% 14px 14px / 41.6% 41.6% 14px 14px;
+    background: #cfd8cb; box-shadow: 0 18px 36px -20px rgb(24 34 29 / .4);
+}
+.facility-photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--facility-photo-position, center); transition: none; }
+.facility-photo img:is([src$="/UmbrellaCottage1.jpeg"], [src$="/04769fe0-75dd-4491-80cd-236141bffd4d.jpg"]) { --facility-photo-position: center 65%; }
+.facility-photo img:is([src$="/Mushroom%20Table.jpg"], [src$="/Mushroom Table.jpg"], [src$="/d215641d-ae81-44c0-9cf5-90310f237be9.jpg"]) { --facility-photo-position: center 78%; }
+.facility-photo img[src$="/aa31c36a-1584-44c1-a3cd-afbc8fd83d75.png"] { object-fit: scale-down; }
+.facility-gallery .gallery-link:hover img { transform: none; }
+.facility-gallery .gallery-link::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
+.facility-gallery .gallery-link:focus-visible { outline: none; }
+.facility-gallery .gallery-link:focus-visible::after { outline: 2px solid #7e6335; outline-offset: 4px; }
+.facility-summary { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.facility-name, .facility-price, .facility-price strong { font: 600 24px/1.15 var(--display); }
+.facility-name { min-width: 0; color: #18221d; overflow-wrap: anywhere; }
+.facility-leader { flex: 1; border-block-end: 1px solid rgb(184 147 90 / .55); }
+.facility-price { color: #7e6335; text-align: end; }
+.facility-price strong { white-space: nowrap; }
+.facility-price a, .facility-inquiry { position: relative; }
+.facility-detail { margin-top: 4px; color: #5c675f; font-size: 13.5px; overflow-wrap: anywhere; }
+.facility-inquiry { margin-top: 4px; font-size: 13.5px; }
+.facility-inquiry svg, .facility-inquiry:hover svg { transform: none; transition: none; }
 @media (min-width: 46rem) { .about-tiles { grid-template-columns: repeat(2,1fr); } }
 @media (min-width: 64rem) {
     .about-story { grid-template-columns: 1fr 1fr; gap: 56px; }
     .about-tiles { grid-template-columns: repeat(4,1fr); }
-    .cottage-layout.has-photo { grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 48px; }
-    .cottage-cover { position: sticky; top: 24px; }
+    .facility-listings { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; }
+    .facility-name, .facility-price, .facility-price strong { font-size: 26px; }
 }
 @media (max-width: 736px) {
     .about-blocks { gap: 40px; }
     .about-strip { grid-template-columns: 1fr; }
     .about-strip .frame { height: auto; aspect-ratio: 3/2; }
-    .cottage-cover { height: auto; aspect-ratio: 4/3; }
-    .rate-list li { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: baseline; row-gap: 4px; }
-    .rate-details { display: contents; }
-    .rate-details p { grid-column: 1/-1; grid-row: 2; }
-    .cottage-inquiry { grid-column: 1/-1; grid-row: 3; }
-    .cottage-price { grid-column: 2; grid-row: 1; }
-    .rate-leader { display: none; }
-    .rate-list li:has(.rate-thumb) { grid-template-columns: 56px minmax(0,1fr) auto; }
-    .rate-thumb { grid-row: 1/3; }
-    .rate-thumb ~ .cottage-price { grid-column: 3; }
-    .rate-thumb + .rate-details p { grid-column: 2/-1; }
-    .rate-thumb + .rate-details .cottage-inquiry { grid-column: 2/-1; }
+    .facilities-heading { flex-direction: column; align-items: flex-start; gap: 12px; padding-block: 32px; }
+    .facilities-heading h1 { font-size: 40px; }
+    .facilities-intro { font-size: 16px; }
+    .facilities-limit { margin-top: 4px; }
+    .facility-listings { gap: 32px 16px; padding-bottom: 48px; }
+    .facility-photo { aspect-ratio: 4 / 5; border-radius: 50% 50% 12px 12px / 40% 40% 12px 12px; }
+    .facility-summary { flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 14px; }
+    .facility-name { font-size: 22px; text-wrap: balance; }
+    .facility-leader { display: none; }
+    .facility-price, .facility-price strong { font-size: 21px; text-align: start; }
 }
 @media (prefers-reduced-motion: reduce) {
     .inner-page main :is(.card,.button,.text-link,.button-arrow svg):is(:hover,:focus-visible),

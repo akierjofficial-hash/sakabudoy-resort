@@ -1,14 +1,23 @@
-@props(['photos', 'labelId' => 'gallery-caption', 'thumbnailStrip' => false, 'coverOnly' => false])
+@props(['photos', 'labelId' => 'gallery-caption', 'thumbnailStrip' => false, 'coverOnly' => false, 'facilityCover' => false, 'eager' => false])
 
 <div {{ $attributes }} x-data="resortGallery">
     <ul class="gallery-grid">
         @foreach ($photos as $photo)
-            <li @if (($coverOnly && !$loop->first) || ($thumbnailStrip && $loop->index > 3)) x-show="false" @endif>
+            <li @if ($facilityCover && !$loop->first) hidden @elseif (($coverOnly && !$loop->first) || ($thumbnailStrip && $loop->index > 3)) x-show="false" @endif>
                 <a class="gallery-link" href="{{ asset($photo['path']) }}"
                    @click="show($event, {{ $loop->index }})" data-gallery-photo
-                   data-alt="{{ $photo['alt'] }}" data-caption="{{ $photo['caption'] }}">
-                    <x-public.photo :path="$photo['path']" :alt="$photo['alt']" :preview="$photo['preview'] ?? null" preview-sizes="(max-width: 736px) 90vw, 30vw" />
-                    @if ($coverOnly && $loop->first)
+                   data-alt="{{ $photo['alt'] }}" data-caption="{{ $photo['caption'] ?? '' }}">
+                    @if ($facilityCover)
+                        @if ($loop->first)
+                            <div class="facility-photo">
+                                <img src="{{ asset($photo['path']) }}" alt="{{ $photo['alt'] }}"
+                                    loading="{{ $eager ? 'eager' : 'lazy' }}" decoding="async">
+                            </div>
+                        @endif
+                    @else
+                        <x-public.photo :path="$photo['path']" :alt="$photo['alt']" :preview="$photo['preview'] ?? null" preview-sizes="(max-width: 736px) 90vw, 30vw" />
+                    @endif
+                    @if (!$facilityCover && $coverOnly && $loop->first)
                         <span class="room-photo-count" x-cloak><x-public.icon name="photos" />{{ count($photos) }} {{ count($photos) === 1 ? 'photo' : 'photos' }}</span>
                     @elseif (!$coverOnly && $thumbnailStrip && $loop->index === 3 && $loop->remaining > 0)
                         <span class="photo-overflow" x-cloak>+{{ $loop->remaining }}<span class="visually-hidden"> more photos</span></span>
