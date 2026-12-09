@@ -87,6 +87,10 @@
                         <x-public.heading title="Covered dining with a view" intro="Dine-in and takeout available." />
                     </div>
                     <x-public.mosaic :items="config('resort.dining_photos')" />
+                    <section class="dining-menu" aria-labelledby="dining-menu-heading">
+                        <x-public.heading id="dining-menu-heading" title="Restaurant Menu" intro="Select a menu to enlarge it." />
+                        <x-resort-gallery :photos="config('resort.dining_menu')" label-id="dining-menu-caption" full-size-link class="dining-menu-gallery" />
+                    </section>
                     @break
 
             @endswitch

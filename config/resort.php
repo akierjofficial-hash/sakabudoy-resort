@@ -40,6 +40,15 @@ return [
         ['path' => 'images/Delicacies/Delicacies.jpeg', 'alt' => 'A tray with a sizzling plate, rice, fries, and two drinks on a red tablecloth', 'caption' => 'A glimpse of the food'],
     ],
 
+    'dining_menu' => [
+        ['path' => 'images/Delicacies/new/945605158_1156558143627983_955042313692085393_n.jpg', 'caption' => 'Appetizers', 'alt' => 'Menu poster for appetizers and seafood street bites'],
+        ['path' => 'images/Delicacies/new/945684710_1482841363954419_192972064984919416_n.jpg', 'caption' => 'Main Courses', 'alt' => 'Menu poster for chicken, pork, and solo meals with rice'],
+        ['path' => 'images/Delicacies/new/946718364_30045290848396715_2558608439542998039_n.jpg', 'caption' => 'Soups & Noodles', 'alt' => 'Menu poster for soups, pasta, and noodles'],
+        ['path' => 'images/Delicacies/new/948825996_985190947725446_1684439762058464719_n.jpg', 'caption' => 'Sisig & Meals', 'alt' => 'Menu poster for sisig platters and rice meals'],
+        ['path' => 'images/Delicacies/new/952515906_4561866910745809_7712281254712081936_n.jpg', 'caption' => 'Silog', 'alt' => 'Menu poster for silog meals with eggs and rice'],
+        ['path' => 'images/Delicacies/new/946718394_1011926368179493_2436720688833143706_n.jpg', 'caption' => 'Snacks & Seafood', 'alt' => 'Menu poster for sandwiches, burgers, and seafood'],
+    ],
+
     'reception_photos' => [
         ['path' => 'images/Reception/Reception.jpeg', 'alt' => 'Outside the reception building, with a thatched awning over the doorway and plants along the front', 'caption' => 'Reception entrance'],
         ['path' => 'images/Reception/ReceptionHD.jpeg', 'alt' => 'Wooden reception counter displaying the SakaBudoy logo, with a glass cabinet on the left', 'caption' => 'Reception counter'],

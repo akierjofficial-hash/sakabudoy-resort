@@ -1,4 +1,4 @@
-@props(['photos', 'labelId' => 'gallery-caption', 'thumbnailStrip' => false, 'coverOnly' => false, 'facilityCover' => false, 'eager' => false])
+@props(['photos', 'labelId' => 'gallery-caption', 'thumbnailStrip' => false, 'coverOnly' => false, 'facilityCover' => false, 'eager' => false, 'fullSizeLink' => false])
 
 <div {{ $attributes }} x-data="resortGallery">
     <ul class="gallery-grid">
@@ -23,7 +23,12 @@
                         <span class="photo-overflow" x-cloak>+{{ $loop->remaining }}<span class="visually-hidden"> more photos</span></span>
                     @endif
                     @if (!$coverOnly && filled($photo['caption']))
-                        <span @class(['visually-hidden' => $thumbnailStrip && !$loop->first])>{{ $photo['caption'] }}</span>
+                        <span @class(['gallery-caption', 'visually-hidden' => $thumbnailStrip && !$loop->first])>
+                            {{ $photo['caption'] }}
+                            @if ($fullSizeLink)
+                                <span class="gallery-expand"><x-public.icon name="expand" /></span>
+                            @endif
+                        </span>
                     @endif
                 </a>
             </li>
@@ -38,6 +43,9 @@
             @if (count($photos) > 1)
                 <button type="button" @click="move(-1)">Previous</button>
                 <button type="button" @click="move(1)">Next</button>
+            @endif
+            @if ($fullSizeLink)
+                <a class="gallery-original" :href="photo?.href" target="_blank" rel="noopener">Open full image <span class="visually-hidden">in a new tab</span></a>
             @endif
             <form method="dialog">
                 <button type="submit" autofocus>Close</button>

@@ -12,6 +12,7 @@
         @case('pool') <path d="M7 14V6a2 2 0 0 1 4 0m3 8V6a2 2 0 0 1 4 0M7 9h7M7 12h7M3 17c1.5 0 1.5 1 3 1s1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1m0 4c-1.5 0-1.5 1-3 1s-1.5-1-3-1-1.5 1-3 1-1.5-1-3-1-1.5 1-3 1-1.5-1-3-1"/> @break
         @case('menu') <path d="M4 7h16M4 12h16M4 17h16"/> @break
         @case('close') <path d="m6 6 12 12M18 6 6 18"/> @break
+        @case('expand') <path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/> @break
         @case('mail') <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/> @break
         @case('lock') <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/> @break
         @case('eye') <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/> @break
