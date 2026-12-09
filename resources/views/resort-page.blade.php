@@ -143,29 +143,13 @@
                         @else
                             <x-public.button :href="route('contact').'#contact-reservations'">Ask about an event</x-public.button>
                         @endif
+                        <x-public.button variant="text" href="#in-house-catering">View catering packages</x-public.button>
                     </div>
                 </div>
                 @php($venueCards = $eventRates->filter(fn ($listing) => !empty($listing->photos) || filled($listing->description)))
                 @if ($eventRates->isNotEmpty())
                     <x-public.facility-listings :listings="$venueCards->concat($eventRates->diff($venueCards))" :$today label="Event rates" />
                 @endif
-                @php($messengerUrl = \App\Support\PublicBooking::messengerUrl())
-                <section class="offer-card catering-offer" aria-labelledby="catering-heading">
-                    <x-public.offer-poster :poster="config('resort.catering_promo')" id="catering-poster" />
-                    <div class="offer-copy">
-                        <h3 id="catering-heading">In-house catering</h3>
-                        <p>Free venue with a catering order for at least 50 guests.</p>
-                        <dl class="catering-rates" aria-label="Catering prices per person">
-                            <div><dt>Budget</dt><dd>₱299</dd></div>
-                            <div><dt>Standard</dt><dd>₱399</dd></div>
-                            <div><dt>Premium</dt><dd>₱499</dd></div>
-                        </dl>
-                        <p class="catering-unit">Prices per person</p>
-                        <x-public.button variant="text" :href="$messengerUrl ?? route('contact').'#contact-reservations'">
-                            {{ $messengerUrl ? 'Ask about catering on Messenger' : 'Ask about catering' }}
-                        </x-public.button>
-                    </div>
-                </section>
             </div>
         </section>
     @endif
