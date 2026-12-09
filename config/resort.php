@@ -47,6 +47,7 @@ return [
         ['path' => 'images/Delicacies/new/948825996_985190947725446_1684439762058464719_n.jpg', 'caption' => 'Sisig & Meals', 'alt' => 'Menu poster for sisig platters and rice meals'],
         ['path' => 'images/Delicacies/new/952515906_4561866910745809_7712281254712081936_n.jpg', 'caption' => 'Silog', 'alt' => 'Menu poster for silog meals with eggs and rice'],
         ['path' => 'images/Delicacies/new/946718394_1011926368179493_2436720688833143706_n.jpg', 'caption' => 'Snacks & Seafood', 'alt' => 'Menu poster for sandwiches, burgers, and seafood'],
+        ['path' => 'images/Delicacies/beverages.jpg', 'caption' => 'Beverages', 'alt' => 'Beverages menu with drink options and prices'],
     ],
 
     'reception_photos' => [
