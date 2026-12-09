@@ -19,9 +19,9 @@ class ListingRate extends Model
     public $timestamps = false;
 
     protected $fillable = ['name', 'category', 'capacity', 'capacity_from', 'description', 'rate_unit', 'status', 'photos',
-        'regular_rate', 'published', 'promo_rate', 'promo_starts_on', 'promo_ends_on'];
+        'regular_rate', 'price_on_request', 'published', 'promo_rate', 'promo_starts_on', 'promo_ends_on'];
 
-    protected $casts = ['published' => 'boolean', 'regular_rate' => 'decimal:2', 'promo_rate' => 'decimal:2', 'photos' => 'array'];
+    protected $casts = ['published' => 'boolean', 'price_on_request' => 'boolean', 'regular_rate' => 'decimal:2', 'promo_rate' => 'decimal:2', 'photos' => 'array'];
 
     public function photoVersion(): string
     {

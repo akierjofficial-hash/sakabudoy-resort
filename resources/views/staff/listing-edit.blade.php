@@ -7,7 +7,7 @@
 
 @section('booking-content')
     <x-staff.card>
-        <form class="booking-form" method="post" enctype="multipart/form-data"
+        <form class="booking-form" method="post" enctype="multipart/form-data" data-listing-form
             action="{{ $listing->exists ? route('staff.listing-rates.details', $listing) : route('staff.listing-rates.store') }}">
             @csrf
             @if ($listing->exists)
@@ -32,9 +32,16 @@
                     aria-describedby="capacity-hint" value="{{ old('capacity', $listing->capacityDisplay()) }}">
             </x-staff.field>
             <small id="capacity-hint">For cottages, leave this blank for no fixed guest limit. For a range, the higher number sets the booking limit.</small>
-            <x-staff.field for-id="listing-regular-rate" label="Regular price (₱)">
+            <x-staff.field for-id="listing-price-on-request" label="Pricing for cottages and tables" data-cottage-pricing>
+                <select id="listing-price-on-request" name="price_on_request" aria-describedby="listing-pricing-hint">
+                    <option value="0" @selected(!old('price_on_request', $listing->price_on_request))>Fixed price</option>
+                    <option value="1" @selected(old('price_on_request', $listing->price_on_request))>Price on request via Messenger</option>
+                </select>
+                <small id="listing-pricing-hint">Guests will message the resort for pricing and availability.</small>
+            </x-staff.field>
+            <x-staff.field for-id="listing-regular-rate" label="Regular price (₱)" data-regular-pricing>
                 <input id="listing-regular-rate" name="regular_rate" type="number" min="0" max="99999999.99"
-                    step="0.01" inputmode="decimal" required value="{{ old('regular_rate', $listing->regular_rate) }}">
+                    step="0.01" inputmode="decimal" value="{{ old('regular_rate', $listing->regular_rate) }}">
             </x-staff.field>
             @if ($listing->exists)
                 <x-staff.field for-id="listing-status" label="Listing status">

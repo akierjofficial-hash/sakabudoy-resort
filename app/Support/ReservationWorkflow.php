@@ -26,6 +26,9 @@ final class ReservationWorkflow
             }
 
             BookingWindow::checkSpace($space, $data['party_size']);
+            if ($space->listing()->lockForUpdate()->first()?->price_on_request) {
+                throw ValidationException::withMessages(['bookable_space_id' => 'Contact the resort for pricing and to reserve this cottage.']);
+            }
 
             return BookingRequest::create($identity + $data + ['status' => BookingRequest::PENDING]);
         });

@@ -16,7 +16,9 @@ class BookingRequestController extends Controller
 {
     public function availability(Request $request): View
     {
-        $spaces = BookableSpace::query()->where('is_active', true)->orderBy('name');
+        $spaces = BookableSpace::query()->where('is_active', true)
+            ->whereDoesntHave('listing', fn ($listing) => $listing->where('price_on_request', true))
+            ->orderBy('name');
         $eventVenuesOnly = $request->query('type') === 'event venue';
         if ($eventVenuesOnly) {
             $spaces->where('type', 'event venue');

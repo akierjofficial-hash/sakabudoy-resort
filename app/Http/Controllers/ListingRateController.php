@@ -109,6 +109,13 @@ class ListingRateController extends Controller
         try {
             $removed = DB::transaction(function () use ($uploads, $listingRate, $data, $details, &$uploadedPaths): array {
                 $current = ListingRate::lockForUpdate()->findOrFail($listingRate->key);
+                if ($details['category'] !== 'cottage') {
+                    $details['price_on_request'] = false;
+                }
+                if ($current->price_on_request && ($details['price_on_request'] ?? true) === false
+                    && ($details['regular_rate'] ?? $current->regular_rate) === null) {
+                    throw ValidationException::withMessages(['regular_rate' => 'Enter a regular price to switch to fixed pricing.']);
+                }
                 if (isset($details['regular_rate'], $current->promo_rate) && $details['regular_rate'] <= $current->promo_rate) {
                     throw ValidationException::withMessages(['regular_rate' => 'The regular rate must be higher than the saved promo rate. Edit or remove the promo first.']);
                 }
@@ -188,14 +195,20 @@ class ListingRateController extends Controller
 
     private function details(Request $request, bool $creating = false): array
     {
+        $priceOnRequest = $request->input('category') === 'cottage' && $request->boolean('price_on_request');
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'category' => ['required', Rule::in(array_keys(ListingRate::CATEGORIES))],
             'description' => ['nullable', 'string', 'max:3000'],
             'capacity' => ['nullable', 'regex:/\A[1-9][0-9]{0,9}(?:\s*[-–]\s*[1-9][0-9]{0,9})?\z/u'],
-            'regular_rate' => [...($creating ? [] : ['sometimes']), 'required', ...self::AMOUNT_RULES],
+            'price_on_request' => ['sometimes', 'boolean'],
+            'regular_rate' => [Rule::excludeIf($priceOnRequest), ...($creating ? [] : ['sometimes']), 'required', ...self::AMOUNT_RULES],
             'rate_unit' => ['nullable', 'string', 'max:80'],
         ], ['capacity.regex' => 'Enter a whole number or a guest range, such as 2 or 8-10.']);
+
+        if (array_key_exists('price_on_request', $data)) {
+            $data['price_on_request'] = $priceOnRequest;
+        }
 
         if (array_key_exists('capacity', $data)) {
             $data['capacity_from'] = null;

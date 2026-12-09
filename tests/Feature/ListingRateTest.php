@@ -2,12 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Models\BookableSpace;
 use App\Models\ListingRate;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class ListingRateTest extends TestCase
@@ -36,6 +38,55 @@ class ListingRateTest extends TestCase
         $this->assertDatabaseCount('listing_rates', 0);
         $this->actingAs(User::factory()->create(['role' => User::OWNER]))
             ->get(route('staff.listing-rates.index'))->assertOk()->assertSee('No listings yet');
+    }
+
+    public function test_manager_can_publish_a_messenger_only_cottage_without_a_fixed_price(): void
+    {
+        $messenger = 'https://m.me/example-resort';
+        config(['resort.messenger_url' => $messenger]);
+        $manager = User::factory()->create(['role' => User::MANAGER]);
+        $this->actingAs($manager);
+        $fields = ['name' => 'Test Inquiry Cottage', 'category' => 'cottage', 'price_on_request' => '1'];
+        $create = route('staff.listing-rates.store');
+        $this->postJson($create, array_replace($fields, ['category' => 'room']))->assertJsonValidationErrors('regular_rate');
+        $this->postJson($create, array_replace($fields, ['price_on_request' => '0']))->assertJsonValidationErrors('regular_rate');
+        $this->post($create, $fields)->assertSessionHasNoErrors();
+        $listing = ListingRate::sole();
+        $this->assertNull($listing->regular_rate);
+        $this->get(route('facilities'))->assertDontSee($listing->name);
+
+        $edit = route('staff.listing-rates.details', $listing);
+        $fields += ['photo_version' => $listing->photoVersion(), 'status' => 'published'];
+        $this->patch($edit, $fields)->assertSessionHasNoErrors();
+        $this->get(route('staff.listing-rates.index'))->assertSee('Price on request via Messenger');
+        $this->post(route('staff.spaces.store'), ['listing_key' => $listing->key])->assertSessionHasNoErrors();
+        $space = BookableSpace::sole();
+        $this->publishedListing('Fixed Price Cottage', 'cottage', '450');
+
+        $guest = User::factory()->create();
+        $this->actingAs($guest)->get(route('facilities'))->assertOk()->assertSee($listing->name)
+            ->assertSee('Ask on Messenger for price and availability')->assertSee('href="'.$messenger.'"', false)
+            ->assertSee('₱450');
+        $this->get(route('availability'))->assertOk()->assertDontSee($space->name);
+        $this->travelTo(CarbonImmutable::parse('2032-06-10T00:00:00Z'));
+        $window = [
+            'bookable_space_id' => $space->id, 'party_size' => 2,
+            'starts_at' => '2032-06-11T09:00', 'ends_at' => '2032-06-11T10:00',
+        ];
+        $this->postJson(route('booking-requests.store'), $window + ['idempotency_key' => (string) Str::uuid()])
+            ->assertJsonValidationErrors('bookable_space_id');
+        $this->assertDatabaseCount('booking_requests', 0);
+
+        $this->actingAs($manager)->post(route('staff.bookings.offline.store'), $window + [
+            'source' => 'messenger', 'offline_guest_name' => 'Test Guest', 'offline_guest_contact' => 'Test Messenger account',
+        ])->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('booking_requests', ['bookable_space_id' => $space->id, 'status' => 'confirmed']);
+
+        $fields = array_replace($fields, ['photo_version' => $listing->fresh()->photoVersion(), 'price_on_request' => '0']);
+        $this->patchJson($edit, $fields)->assertJsonValidationErrors('regular_rate');
+        $this->patch($edit, $fields + ['regular_rate' => '550'])->assertSessionHasNoErrors();
+        $this->get(route('facilities'))->assertSee('₱550')->assertDontSee('Ask on Messenger for price and availability');
+        $this->get(route('availability'))->assertSee($space->name);
     }
 
     public function test_manager_can_create_upload_publish_and_archive_a_listing(): void

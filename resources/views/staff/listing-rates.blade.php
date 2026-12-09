@@ -26,6 +26,9 @@
                         </div>
                         <x-staff.button variant="ghost" icon="edit" :href="route('staff.listing-rates.edit', $rate)">Edit listing</x-staff.button>
                     </header>
+                    @if ($rate->price_on_request)
+                        <p><strong>Price on request via Messenger</strong></p>
+                    @else
                     <div class="listing-pricing">
                         <div>
                             <h4>Regular rate</h4>
@@ -111,6 +114,7 @@
                         </header>
                         <div data-editor-body></div>
                     </dialog>
+                    @endif
                 </x-staff.card>
             @endforeach
         </div>

@@ -6,6 +6,28 @@ let visit;
 let saving = false;
 let restoreAfterSave = false;
 
+function updateListingPricing() {
+    const form = main.querySelector('[data-listing-form]');
+    if (!form) return;
+
+    const isCottage = form.elements.category.value === 'cottage';
+    const pricing = form.elements.price_on_request;
+    const onRequest = isCottage && pricing.value === '1';
+    form.querySelector('[data-cottage-pricing]').hidden = !isCottage;
+    pricing.disabled = !isCottage;
+    form.querySelector('[data-regular-pricing]').hidden = onRequest;
+    form.elements.regular_rate.disabled = onRequest;
+    form.elements.regular_rate.required = !onRequest;
+}
+
+updateListingPricing();
+window.addEventListener('pageshow', updateListingPricing);
+main.addEventListener('change', event => {
+    if (event.target.matches('[data-listing-form] :is([name="category"], [name="price_on_request"])')) {
+        updateListingPricing();
+    }
+});
+
 function staffUrl(url) {
     return url.origin === location.origin && (url.pathname === '/staff' || url.pathname.startsWith('/staff/'));
 }
@@ -42,6 +64,7 @@ async function render(response, historyMode, signal) {
     if (!content) throw new Error('Staff content unavailable');
 
     main.replaceChildren(...content.childNodes);
+    updateListingPricing();
     document.title = next.title;
     document.querySelector('[data-staff-breadcrumb]').textContent = next.querySelector('[data-staff-breadcrumb]').textContent;
     const current = next.querySelector('.staff-navigation [aria-current="page"]')?.href;

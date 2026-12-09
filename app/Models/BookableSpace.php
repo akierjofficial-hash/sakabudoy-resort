@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class BookableSpace extends Model
@@ -32,6 +33,11 @@ class BookableSpace extends Model
     public function bookingRequests(): HasMany
     {
         return $this->hasMany(BookingRequest::class);
+    }
+
+    public function listing(): BelongsTo
+    {
+        return $this->belongsTo(ListingRate::class, 'listing_key');
     }
 
     public function calendarBlocks(): HasMany

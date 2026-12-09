@@ -181,6 +181,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .booking-fields { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.125rem; }
 .booking-form label, .staff-field { display: grid; gap: .625rem; width: 100%; min-width: 0; font-size: .84375rem; font-weight: 700; }
+.staff-field[hidden] { display: none; }
 .booking-form :is(input, select, textarea) {
     width: 100%; min-width: 0; min-height: 56px; padding: .75rem 1.125rem;
     border: 1px solid var(--line); border-radius: 12px; background: white; color: var(--ink);
