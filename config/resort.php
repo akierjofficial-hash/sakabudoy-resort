@@ -50,6 +50,31 @@ return [
         ['path' => 'images/Delicacies/beverages.jpg', 'caption' => 'Beverages', 'alt' => 'Beverages menu with drink options and prices'],
     ],
 
+    'christmas_packages' => [
+        [
+            'path' => 'images/promos/945636683_1012421671940580_8475577195425520507_n.jpg',
+            'caption' => 'Christmas Barkada Package',
+            'alt' => 'Christmas Barkada Package poster with meal inclusions, the Umbrella Cottage, and cottage hours',
+            'price' => '₱3,599',
+            'guests' => 'For 9 guests',
+            'description' => 'Includes a meal, iced tea, resort entry, pool access, and use of the Umbrella Cottage.',
+        ],
+        [
+            'path' => 'images/promos/945605152_1511189680949308_6309057877416140185_n.jpg',
+            'caption' => 'Christmas Group Package',
+            'alt' => 'Christmas Group Package poster with meal inclusions, the Bruce/Kryzia Cottage, and cottage hours',
+            'price' => '₱4,999',
+            'guests' => 'For 15 guests',
+            'description' => 'Includes a meal, iced tea, resort entry, pool access, and use of the Bruce/Kryzia Cottage.',
+        ],
+    ],
+
+    'catering_promo' => [
+        'path' => 'images/promos/950698040_1175973398251103_2140907047229428987_n.jpg',
+        'caption' => 'In-house catering',
+        'alt' => 'In-house catering poster with the Budget, Standard, and Premium menus and their inclusions',
+    ],
+
     'reception_photos' => [
         ['path' => 'images/Reception/Reception.jpeg', 'alt' => 'Outside the reception building, with a thatched awning over the doorway and plants along the front', 'caption' => 'Reception entrance'],
         ['path' => 'images/Reception/ReceptionHD.jpeg', 'alt' => 'Wooden reception counter displaying the SakaBudoy logo, with a glass cabinet on the left', 'caption' => 'Reception counter'],

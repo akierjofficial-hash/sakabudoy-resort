@@ -87,5 +87,28 @@
         </div>
     </section>
 
+    @php($messengerUrl = \App\Support\PublicBooking::messengerUrl())
+    <section class="section dark christmas-offers" data-header-theme="dark" aria-labelledby="christmas-offers-heading">
+        <div class="shell">
+            <x-public.heading id="christmas-offers-heading" title="Christmas Packages"
+                intro="Ask the resort team about available dates." />
+            <div class="christmas-offer-grid">
+                @foreach (config('resort.christmas_packages') as $offer)
+                    <article class="offer-card">
+                        <x-public.offer-poster :poster="$offer" :id="'christmas-poster-'.$loop->iteration" />
+                        <div class="offer-copy">
+                            <h3>{{ $offer['caption'] }}</h3>
+                            <p class="offer-rate"><strong>{{ $offer['price'] }}</strong><span>{{ $offer['guests'] }}</span></p>
+                            <p>{{ $offer['description'] }}</p>
+                            <x-public.button variant="text" :href="$messengerUrl ?? route('contact').'#contact-reservations'">
+                                {{ $messengerUrl ? 'Ask on Messenger' : 'Contact the resort' }}<span class="visually-hidden"> about the {{ $offer['caption'] }}</span>
+                            </x-public.button>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
     <x-public.visit-band />
 @endsection
